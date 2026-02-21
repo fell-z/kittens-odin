@@ -1,0 +1,18 @@
+---
+include:
+- "**/*.rb"
+exclude:
+- spec/**/*
+- test/**/*
+- vendor/**/*
+- ".bundle/**/*"
+require: []
+domains: []
+reporters:
+formatter:
+type_checker:
+  rules: {}
+require_paths: []
+plugins:
+  - solargraph-rails
+max_files: 5000

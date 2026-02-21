@@ -1,0 +1,9 @@
+---
+name: marcel
+version: '1.0'
+source:
+  type: git
+  name: ruby/gem_rbs_collection
+  revision: e3e5d23bcaf3c1a47e178068a3146b6674806cd1
+  remote: https://github.com/ruby/gem_rbs_collection.git
+  repo_dir: gems

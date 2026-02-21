@@ -1,0 +1,26 @@
+<div class="messages">
+  <% flash.each do |type, msg| %>
+    <p class="<%= type %>">
+      <%= msg %>
+    </p>
+  <% end %>
+</div>
+
+<div>
+  <%= simple_form_for kitten do |f| %>
+    <%= f.input :name %>
+    <%= f.input :age %>
+    <%= f.input :cuteness %>
+    <%= f.input :softness %>
+
+    <%= f.button :button, kitten.persisted? ? "Update Kitten" : "Create Kitten" %>
+
+    <% if kitten.persisted? %>
+      <p>
+        <%= link_to "Delete kitten", kitten_path(kitten), data: { turbo_method: :delete, turbo_confirm: "Are you sure?" } %>
+      </p>
+    <% end %>
+  <% end %>
+</div>
+
+<p><%= link_to "Home", root_path %></p>

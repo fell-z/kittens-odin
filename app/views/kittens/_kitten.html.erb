@@ -1,0 +1,8 @@
+<div class="kitten">
+  <p>Name: <%= kitten.name %></p>
+
+  <p>
+    <%= link_to "See more", kitten %>
+    <%= link_to "Delete kitten", kitten_path(kitten), data: { turbo_method: :delete, turbo_confirm: "Are you sure?" } %>
+  </p>
+</div>

@@ -13,10 +13,10 @@ class KittensController < ApplicationController
     @kitten = Kitten.new(kitten_params)
 
     if @kitten.save
-      flash[:success] = "Your kitten was successfully added."
+      flash[:success] = "The kitten was successfully added. :D"
       redirect_to @kitten
     else
-      flash.now[:error] = "Your kitten couldn't be added..."
+      flash.now[:error] = "The kitten couldn't be added... :("
       render :new, status: :unprocessable_entity
     end
   end
@@ -29,16 +29,18 @@ class KittensController < ApplicationController
 
   def update
     if @kitten.update(kitten_params)
-      flash[:success] = "Your kitten was successfully updated."
+      flash[:success] = "The kitten was successfully updated. :D"
       redirect_to @kitten
     else
-      flash.now[:error] = "Your kitten couldn't be updated..."
+      flash.now[:error] = "The kitten couldn't be updated... :("
       render :edit
     end
   end
 
   def destroy
     @kitten.destroy
+
+    flash[:success] = "The kitten was successfully deleted. :("
 
     redirect_to root_path, status: :see_other
   end
@@ -47,5 +49,9 @@ class KittensController < ApplicationController
 
   def set_kitten
     @kitten = Kitten.find(params[:id])
+  end
+
+  def kitten_params
+    params.expect(kitten: [ :name, :age, :cuteness, :softness ])
   end
 end

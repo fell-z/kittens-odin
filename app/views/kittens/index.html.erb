@@ -1,0 +1,19 @@
+<h1>Kittens</h1>
+
+<div class="actions">
+  <p>
+    <%= link_to "New Kitten", new_kitten_path %>
+  </p>
+</div>
+
+<div class="messages">
+  <% flash.each do |type, msg| %>
+    <p class="<%= type %>">
+      <%= msg %>
+    </p>
+  <% end %>
+</div>
+
+<div class="kittens-container">
+  <%= render @kittens %>
+</div>

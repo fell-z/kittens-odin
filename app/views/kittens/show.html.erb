@@ -1,0 +1,29 @@
+<h1>Kitten: <%= @kitten.name %></h1>
+
+<div class="messages">
+  <% flash.each do |type, msg| %>
+    <p class="<%= type %>">
+      <%= msg %>
+    </p>
+  <% end %>
+</div>
+
+<div class="details">
+  <ul>
+    <li>Age: <%= @kitten.age %></li>
+    <li>Cuteness: <%= @kitten.cuteness %></li>
+    <li>Softness: <%= @kitten.softness %></li>
+  </ul>
+</div>
+
+<div class="actions">
+  <ul>
+    <li><%= link_to "Edit kitten", edit_kitten_path(@kitten) %></li>
+
+    <li>
+      <%= link_to "Delete kitten", kitten_path(@kitten), data: { turbo_method: :delete, turbo_confirm: "Are you sure?" } %>
+    </li>
+  </ul>
+</div>
+
+<p><%= link_to "Home", root_path %></p>

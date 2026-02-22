@@ -69,3 +69,5 @@ gem "simple_form", "~> 5.4"
 
 gem "solargraph", "~> 0.58.2"
 gem "solargraph-rails", "~> 1.3"
+
+gem "httparty", "~> 0.24.2"
